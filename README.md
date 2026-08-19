@@ -44,7 +44,6 @@ class Book(db.Model):
 ```
 library-books-tracker-flask/
 ├── main.py          # Flask app — routes, forms, DB model
-├── databse.py       # Standalone DB setup script (for testing/seeding)
 ├── requirements.txt
 └── templates/
     ├── base.html        # Base layout
@@ -64,9 +63,6 @@ git clone https://github.com/Muhammad-Ali-5331/library-books-tracker-flask.git
 cd library-books-tracker-flask
 pip install flask flask-sqlalchemy flask-wtf wtforms
 ```
-
-> **Note:** `requirements.txt` only lists `Flask==1.0.2` (outdated) and an incomplete entry. Install dependencies manually with the command above.
-
 ### 2. Run
 
 ```bash
@@ -76,19 +72,3 @@ python main.py
 App runs at `http://localhost:5000`. The SQLite database (`new-books-collection.db`) is created automatically on first run.
 
 ---
-
-## Notes
-
-- **`SECRET_KEY` is hardcoded** as `'secret key'` in `main.py`. Replace it with a strong random key before deploying:
-  ```python
-  import secrets
-  app.config["SECRET_KEY"] = secrets.token_hex()
-  ```
-- **`databse.py`** (note the typo) is a standalone seed/test script — not part of the Flask app. It defines its own `Book` model inside an `app_context()` block, which is non-standard. It's safe to ignore; the actual app uses `main.py` exclusively.
-- **`requirements.txt` is broken** — `Flask==1.0.2` is from 2018 and incompatible with the current codebase. The `-e` entry at the bottom is also invalid. Replace the file contents with:
-  ```
-  flask
-  flask-sqlalchemy
-  flask-wtf
-  wtforms
-  ```
