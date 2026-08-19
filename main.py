@@ -5,9 +5,10 @@ from wtforms.fields.numeric import IntegerField
 from wtforms.fields.simple import StringField, SubmitField
 from wtforms.validators import InputRequired, NumberRange
 from flask_sqlalchemy import SQLAlchemy
+import os
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = 'secret key'
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "fallback-for-dev-only")
 
 app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///new-books-collection.db"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
